@@ -2,8 +2,8 @@
 
 A small static showcase: career notes plus personal apps.
 
-- `index.html` - redirects `/` to JobGrid
-- `about.html` - About / Career (`/about` on GitHub Pages)
+- `index.html` - About / Career (home)
+- `about.html` - same About page at its own `/about.html` URL
 - `jobgrid.html` - JobGrid work sample
 - `stagetracker.html` - StageTracker (under construction)
 - `styles.css` - shared layout and theme

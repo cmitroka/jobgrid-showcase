@@ -1,15 +1,74 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta http-equiv="refresh" content="0;url=./jobgrid.html" />
-  <title>Redirecting…</title>
-  <script>
-    // Immediate client‑side redirect as a fallback for browsers that ignore the meta refresh.
-    window.location.replace('./jobgrid.html');
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chris Mitroka - engineering leader. Career, how I choose build vs buy, and personal work samples including JobGrid.">
+<title>Chris Mitroka - About</title>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <p>Redirecting to <a href="./jobgrid.html">JobGrid</a>…</p>
+<header class="site">
+  <div class="wrap topbar">
+    <a class="brand" href="about.html">
+      <div class="logo" aria-hidden="true">CM</div>
+      <div>
+        <h1>Chris Mitroka</h1>
+        <p>Engineering Leader &middot; Software Architecture &amp; AI-Assisted Delivery</p>
+      </div>
+    </a>
+    <div class="header-end">
+      <nav class="site-nav" aria-label="Primary">
+        <a href="about.html" class="current" aria-current="page">About</a>
+        <a href="jobgrid.html">JobGrid</a>
+        <a href="stagetracker.html">StageTracker</a>
+      </nav>
+      <a class="gh" href="https://github.com/cmitroka" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.6 7.6 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        github.com/cmitroka
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <span class="eyebrow">About</span>
+  <h2>I lead teams that ship software, and I still care about how it is built.</h2>
+  <p class="lead">I am an engineering leader focused on software architecture and AI-assisted delivery. Most of my recent production work lives inside companies, so this site is the public version: how I think, what I have led, and a few personal apps that I can show end to end.</p>
+  <p class="lead">If you are here for a work sample, start with <a href="jobgrid.html">JobGrid</a>. The next app, <a href="stagetracker.html">StageTracker</a>, is still on the drawing board.</p>
+
+  <section>
+    <h3>Career (proprietary)</h3>
+    <div class="note">
+      <p>Most of my recent production work is proprietary, so I can't share code or screenshots from it. That includes my work as Director of Software Development at <strong>Cenero</strong> (the Constant Connect platform, enterprise modernization, and our agentic AI rollout) and as Software Development Manager at <strong>Fiserv</strong> (financial services and lending).</p>
+      <p>I'm happy to walk through the architecture decisions behind that work, or demo JobGrid live, in an interview.</p>
+    </div>
+  </section>
+
+  <section>
+    <h3>Build vs buy</h3>
+    <p class="lead">I do not default to building everything. A large part of the job is choosing: buy or adopt a platform when it is the better product, and build when the problem, the learning, or the control actually justifies it.</p>
+    <div class="grid">
+      <div class="item">
+        <h4>Select tools on purpose</h4>
+        <p>I would rather run a well-chosen Jira project, GitHub repo, CI pipeline, and code review flow than invent a private stack that nobody else can operate. Figma, Azure, CodeRabbit, and agent skills in the repo are the same idea: pick the tool, then use it for real.</p>
+      </div>
+      <div class="item">
+        <h4>Build when the loop is the point</h4>
+        <p>I build when I need a system I can own, change, and take through a full SDLC. JobGrid is that case. It is not a claim that custom software is always the answer.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>Why I built JobGrid</h3>
+    <p class="lead">I wanted one product I could take through a full software lifecycle in the open, the same way I expect teams to work: design in Figma, stories and human-approved acceptance criteria in Jira, a GitHub repo with agent rules, specs and tests before code, PR review (including CodeRabbit), GitHub Actions CI, and Azure when it is time to host.</p>
+    <p class="lead">Those systems stay private, so I name them here instead of linking into login walls. The public artifact is the <a href="jobgrid.html">JobGrid work sample</a> - architecture, stack, and a redacted screenshot. A live demo can wait for a conversation.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Chris Mitroka &middot; <a href="https://github.com/cmitroka" target="_blank" rel="noopener">github.com/cmitroka</a></div>
+</footer>
 </body>
 </html>
