@@ -1,11 +1,14 @@
-# JobGrid Work Sample - Chris Mitroka
+# Chris Mitroka - work sample site
 
-A single-page showcase of **JobGrid**, a personal full-stack job-search tracker built by Chris Mitroka.
+A small static showcase: career notes plus personal apps.
 
-- `index.html` - the showcase page (self-contained HTML/CSS, no build step)
+- `index.html` - About / Career (home)
+- `jobgrid.html` - JobGrid work sample
+- `stagetracker.html` - StageTracker (under construction)
+- `styles.css` - shared layout and theme
 - `jobgrid-screenshot.png` - redacted screenshot of JobGrid (job titles, links, and companies blurred)
 
-## Stack shown
+## JobGrid stack
 
 ASP.NET Core 8 REST API, SQLite, Angular 19 SPA, Manifest V3 Chrome extension, and a localhost MCP server for AI-assisted triage and rating.
 

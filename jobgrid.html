@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="JobGrid - a personal full-stack work sample by Chris Mitroka.">
+<title>Chris Mitroka - JobGrid</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap topbar">
+    <a class="brand" href="index.html">
+      <div class="logo" aria-hidden="true">CM</div>
+      <div>
+        <h1>Chris Mitroka</h1>
+        <p>Engineering Leader &middot; Software Architecture &amp; AI-Assisted Delivery</p>
+      </div>
+    </a>
+    <div class="header-end">
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">About</a>
+        <a href="jobgrid.html" class="current" aria-current="page">JobGrid</a>
+        <a href="stagetracker.html">StageTracker</a>
+      </nav>
+      <a class="gh" href="https://github.com/cmitroka" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.6 7.6 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        github.com/cmitroka
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <span class="eyebrow">Featured Work Sample</span>
+  <h2>JobGrid</h2>
+  <p class="lead">JobGrid is a personal full-stack app I built to manage my own job search. It captures job postings, parses out the details that matter (title, company, location, pay, remote status), and puts everything in one grid for structured triage - marking jobs to explore, applied, or ignored - then rating each one and mapping it to the right resume.</p>
+  <p class="lead">The piece I like most is the AI-assisted side. A local REST API and a small MCP server let AI agents pull jobs that still need triage or rating, ignore the ones that don't fit, and score the rest, so reviewing 1,000+ postings doesn't turn into a spreadsheet grind.</p>
+  <p class="lead">I built this one so it could go through a full SDLC. How I choose build vs buy, and the career work I cannot show here, is on the <a href="index.html">About</a> page.</p>
+
+  <div class="stats" aria-label="Snapshot from the screenshot">
+    <div class="stat"><b>1,033</b><span>postings tracked</span></div>
+    <div class="stat"><b>101</b><span>applied</span></div>
+    <div class="stat"><b>920</b><span>ignored</span></div>
+    <div class="stat"><b>15</b><span>to explore</span></div>
+  </div>
+
+  <figure class="shot">
+    <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+    <a href="jobgrid-screenshot.png" target="_blank" rel="noopener">
+      <img src="jobgrid-screenshot.png" width="3664" height="1391" alt="Redacted JobGrid screen showing saved jobs with triage filters, ratings, resume picks, and salary ranges">
+    </a>
+    <figcaption>Redacted screenshot of JobGrid managing 1,033 tracked postings with triage filters, ratings, resume mapping, and salary ranges. Job titles, links, and companies are blurred. Click to view full size.</figcaption>
+  </figure>
+
+  <section>
+    <h3>Architecture &amp; Highlights</h3>
+    <div class="grid">
+      <div class="item">
+        <h4>ASP.NET Core 8 REST API</h4>
+        <p>A minimal API backs the app, with shared parsing logic in a separate .NET class library that pulls titles, companies, locations, and compensation out of LinkedIn job data.</p>
+      </div>
+      <div class="item">
+        <h4>SQLite data store</h4>
+        <p>Jobs live in SQLite, keyed by LinkedIn job ID so re-imports de-dupe cleanly and never flip an applied job back to unapplied. Compensation is parsed into min/max ranges.</p>
+      </div>
+      <div class="item">
+        <h4>Angular 19 front end</h4>
+        <p>A standalone-component Angular SPA provides the grid, triage views (to explore, to review, applied, ignored), column controls, ratings, resume picks, and salary asks.</p>
+      </div>
+      <div class="item">
+        <h4>Chrome extension capture</h4>
+        <p>A Manifest V3 Chrome extension sends LinkedIn job cards and descriptions straight to the API, with keyboard shortcuts for importing jobs and saving a description.</p>
+      </div>
+      <div class="item">
+        <h4>MCP server for AI agents</h4>
+        <p>A localhost MCP server (TypeScript) exposes a narrow set of tools for title triage and rating on top of the REST API, plus a read-only SQL tool for analytics questions.</p>
+      </div>
+      <div class="item">
+        <h4>AI-assisted SDLC</h4>
+        <p>JobGrid doubles as a hands-on lab for an AI-assisted workflow: Jira stories with human-approved acceptance criteria, specs and tests written before code, agent rules in the repo, PR review, and GitHub Actions CI for the .NET and Angular tests.</p>
+      </div>
+    </div>
+    <div class="tags" aria-label="Tech stack">
+      <span class="tag">C#</span>
+      <span class="tag">ASP.NET Core 8</span>
+      <span class="tag">SQLite</span>
+      <span class="tag">Angular 19</span>
+      <span class="tag">TypeScript</span>
+      <span class="tag">Chrome Extension (MV3)</span>
+      <span class="tag">MCP</span>
+      <span class="tag">REST API</span>
+      <span class="tag">Azure</span>
+      <span class="tag">GitHub Actions CI</span>
+      <span class="tag">Jira</span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Chris Mitroka &middot; <a href="https://github.com/cmitroka" target="_blank" rel="noopener">github.com/cmitroka</a></div>
+</footer>
+</body>
+</html>
