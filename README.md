@@ -2,9 +2,9 @@
 
 A small static showcase: career notes plus personal apps.
 
-- `index.html` - About / Career (home)
-- `about.html` - same About page at its own `/about.html` URL
-- `jobgrid.html` - JobGrid work sample
+- `index.html` - JobGrid work sample (home)
+- `about.html` - About / Career
+- `jobgrid.html` - JobGrid work sample (same page at its own URL)
 - `stagetracker.html` - StageTracker (under construction)
 - `styles.css` - shared layout and theme
 - `jobgrid-screenshot.png` - redacted screenshot of JobGrid (job titles, links, and companies blurred)
